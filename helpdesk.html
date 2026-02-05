@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helpdesk & Helpline | CyberSafe</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Enhance visual quality without affecting global theme */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+      border-left: 5px solid #1e3c72;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 { margin-top: 0; color: #1e3c72; }
+    .card p { line-height: 1.6; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      background: #1e3c72;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: #162e56; }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 2px solid #1e3c72;
+      color: #1e3c72;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #1e3c72;
+      color: #fff;
+    }
+
+    .emergency-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      margin-top: 20px;
+    }
+
+    .emergency-box ul {
+      padding-left: 18px;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .highlight {
+      color: #d9534f;
+      font-weight: bold;
+      font-size: 20px;
+    }
+    
+    footer {
+      margin-top: 30px;
+      background: #f3f7fb;
+      padding: 15px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>CyberSafe Helpdesk</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="awareness.html">Awareness</a>
+      <a href="report.html">Report</a>
+      <a href="helpdesk.html" class="active">Helpdesk</a>
+      <a href="contact.html">Helpline</a>
+      <button id="darkToggle">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+
+    <section>
+      <h2>💬 Helpdesk & Support Channels</h2>
+      <p>
+        If you have experienced suspicious online activity, cyber fraud,
+        harassment, or any digital threat, contact the official agencies below.
+        These portals are recognized by the Government of India and international authorities.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>🇮🇳 National Cybercrime Portal</h3>
+          <p>Official Government portal to report cyber offenses like fraud, phishing, harassment, etc.</p>
+          <a href="https://cybercrime.gov.in/" target="_blank" class="btn">Visit cybercrime.gov.in</a>
+        </div>
+
+        <div class="card">
+          <h3>📞 Cyber Helpline – 1930</h3>
+          <p>Call this number immediately for reporting financial cyber fraud. Available across India.</p>
+          <a href="tel:1930" class="btn-outline">📞 Call Now</a>
+        </div>
+
+        <div class="card">
+          <h3>🛡 CERT-IN</h3>
+          <p>India’s Cyber Emergency Response Team. Useful for reporting hacks, malware, and security incidents.</p>
+          <a href="https://www.cert-in.org.in/" target="_blank" class="btn">Visit CERT-IN</a>
+        </div>
+
+        <div class="card">
+          <h3>🌍 INTERPOL & Europol</h3>
+          <p>For international cybercrime investigations and cross-border fraud cases.</p>
+          <a href="https://www.interpol.int/en/Crimes/Cybercrime" target="_blank" class="btn-outline">Visit INTERPOL</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section class="emergency-box fade-in">
+      <h2>🚨 Emergency Support</h2>
+      <ul>
+        <li>National Cyber Helpline: <span class="highlight">1930</span></li>
+        <li>Email Support: <a href="mailto:info@cybercrime.gov.in">info@cybercrime.gov.in</a></li>
+        <li>Women Safety Helpline: <strong>1091</strong></li>
+        <li>Child Protection Helpline: <strong>1098</strong></li>
+        <li>Cyber Awareness Portal: <a href="https://www.mygov.in/" target="_blank">MyGov Cyber Awareness</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 CyberSafe | National Cyber Safety Helpdesk</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Cybercrime | CyberSafe</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Extra form enhancements */
+    form {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    form input, form select, form textarea {
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 12px;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    form button {
+      background: #1e3c72;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    form button:hover {
+      background: #162e56;
+    }
+
+    #responseMessage {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Report Cybercrime</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="awareness.html">Awareness</a>
+      <a href="report.html" class="active">Report</a>
+      <a href="helpdesk.html">Helpdesk</a>
+      <a href="contact.html">Helpline</a>
+      <button id="darkToggle">🌙</button>
+    </nav>
+  </header>
+
+  <section class="fade-in">
+    <h2>Submit a Complaint</h2>
+    <p>Provide details of your complaint below. The information will remain confidential.</p>
+
+    <form id="reportForm">
+      <label>Full Name (optional)</label>
+      <input type="text" name="name" placeholder="Your Name" />
+
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="you@example.com" />
+
+      <label>Type of Cybercrime</label>
+      <select name="crimeType" required>
+        <option value="Phishing">Phishing</option>
+        <option value="Online Fraud">Online Fraud</option>
+        <option value="Cyberbullying">Cyberbullying</option>
+        <option value="Identity Theft">Identity Theft</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Incident Description</label>
+      <textarea name="issue" rows="5" placeholder="Describe what happened..." required></textarea>
+
+      <button type="submit">Submit Complaint</button>
+      <p id="responseMessage"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CyberSafe | Stay Alert, Stay Secure.</p>
+  </footer>
+
+  <!-- 🔥 FIREBASE CODE (Firestore saving) -->
+  <script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    // ✅ Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJXyjalFkGEDYkvk1CKLZzk2TWR0x2XDY",
+      authDomain: "pbl-cyber.firebaseapp.com",
+      projectId: "pbl-cyber",
+      storageBucket: "pbl-cyber.firebasestorage.app",
+      messagingSenderId: "682425602972",
+      appId: "1:682425602972:web:5fbc182358809bfe9aee59",
+      measurementId: "G-L6ZH51SWX1"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Handle Form Submit
+    document.getElementById("reportForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const form = event.target;
+      const responseMessage = document.getElementById("responseMessage");
+
+      responseMessage.style.color = "black";
+      responseMessage.textContent = "Submitting...";
+
+      // Collecting form data
+      const data = {
+        name: form.name.value || "Anonymous",
+        email: form.email.value,
+        crimeType: form.crimeType.value,
+        issue: form.issue.value,
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        await addDoc(collection(db, "reports"), data);
+
+        responseMessage.style.color = "green";
+        responseMessage.textContent = "Complaint submitted successfully!";
+
+        form.reset();
+      } catch (error) {
+        responseMessage.style.color = "red";
+        responseMessage.textContent = "Error: " + error.message;
+      }
+    });
+
+  </script>
+
+</body>
+</html>

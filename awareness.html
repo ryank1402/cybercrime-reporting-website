@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Awareness | CyberSafe</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-specific enhancements (won't override your main stylesheet heavily) */
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 18px;
+    }
+
+    .intro {
+      background: linear-gradient(90deg, rgba(30,60,114,0.06), rgba(42,82,152,0.04));
+      border-left: 6px solid #1e3c72;
+      padding: 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: #fff;
+      color: #222;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(18,38,63,0.06);
+      min-height: 160px;
+    }
+
+    .card h3 { margin-top: 0; color:#1e3c72; }
+    .card p { margin: 8px 0; line-height:1.55; font-size: 14.5px; }
+
+    .tips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tip {
+      background: #f5f8fb;
+      padding: 12px;
+      border-radius: 8px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .report-steps {
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(18,38,63,0.03);
+    }
+
+    .report-steps ol {
+      padding-left: 18px;
+      line-height: 1.7;
+    }
+
+    .resources {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .resource {
+      background: #eaf3ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #0b2b5a;
+      text-decoration: none;
+      font-weight:600;
+    }
+
+    @media (max-width:640px) {
+      .tips { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cyber Awareness</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="awareness.html" class="active">Awareness</a>
+      <a href="report.html">Report</a>
+      <a href="helpdesk.html">Helpdesk</a>
+      <a href="contact.html">Helpline</a>
+      <button id="darkToggle">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <section class="intro">
+      <h2>Types of Cybercrimes — quick overview</h2>
+      <p>
+        Cybercrime is any illegal activity that uses a computer, network or device as the main tool to commit wrongdoing.
+        Below are common categories and what to watch for. This page gives practical, easy-to-share advice you can use in presentations.
+      </p>
+    </section>
+
+    <!-- Threat Cards -->
+    <section>
+      <div class="cards">
+        <article class="card">
+          <h3>💰 Financial Fraud</h3>
+          <p><strong>What:</strong> Scams that steal money directly — fake investment sites, UPI frauds, payment scams.</p>
+          <p><strong>How it happens:</strong> Phishing links, fake payment pages, cloned apps, social engineering.</p>
+          <p><strong>Prevention:</strong> Verify URLs, use official app stores, check transaction alerts immediately.</p>
+        </article>
+
+        <article class="card">
+          <h3>👤 Identity Theft</h3>
+          <p><strong>What:</strong> Criminals steal personal data (Aadhaar, PAN, phone, bank details) to impersonate you.</p>
+          <p><strong>How it happens:</strong> Data leaks, phishing emails, fake KYC requests, social media oversharing.</p>
+          <p><strong>Prevention:</strong> Limit public sharing of sensitive info, enable account alerts, freeze credit if needed.</p>
+        </article>
+
+        <article class="card">
+          <h3>💻 Hacking & Unauthorized Access</h3>
+          <p><strong>What:</strong> Gaining access to systems or accounts without permission to steal or manipulate data.</p>
+          <p><strong>How it happens:</strong> Weak passwords, unpatched software, insecure Wi-Fi, reused credentials.</p>
+          <p><strong>Prevention:</strong> Use strong unique passwords, keep devices updated, enable 2FA/multi-factor auth.</p>
+        </article>
+
+        <article class="card">
+          <h3>📱 Cyberbullying & Harassment</h3>
+          <p><strong>What:</strong> Abusive messages, stalking, doxxing, or sharing private content to harass someone.</p>
+          <p><strong>How it happens:</strong> Social media platforms, messaging apps, group chats.</p>
+          <p><strong>Prevention:</strong> Keep accounts private, block/report offenders, document incidents for authorities.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- More detail block -->
+    <section style="margin-top:18px;">
+      <h2>Deep dive: Financial fraud examples</h2>
+      <div class="card" style="background:#fff;">
+        <p><strong>Online banking fraud:</strong> Scammers trick you into giving credentials or OTPs; they then transfer funds.</p>
+        <p><strong>Card and UPI fraud:</strong> Fake merchant pages or cloned UPI apps steal card/UPI details.</p>
+        <p><strong>Investment scams:</strong> Too-good-to-be-true returns, fake influencer endorsements, and Ponzi schemes.</p>
+        <p style="margin-top:8px;"><em>Tip:</em> If an investment asks you to transfer via UPI to a personal account — it's suspicious.</p>
+      </div>
+    </section>
+
+    <!-- Practical tips -->
+    <section class="fade-in" style="margin-top:20px;">
+      <h2>Safety Tips — practical & shareable</h2>
+      <div class="tips">
+        <div class="tip"><strong>Use unique passwords</strong>: one strong password per account or use a password manager.</div>
+        <div class="tip"><strong>Enable 2FA</strong>: adds a second layer (SMS/app) to secure accounts.</div>
+        <div class="tip"><strong>Think before you click</strong>: verify sender, check domain, hover links to see real URL.</div>
+        <div class="tip"><strong>Keep software updated</strong>: patches fix security holes attackers exploit.</div>
+        <div class="tip"><strong>Use official apps</strong>: download from Play Store / App Store only — verify developer name.</div>
+        <div class="tip"><strong>Back up important data</strong>: keep an offline copy and cloud backup for recovery.</div>
+      </div>
+    </section>
+
+    <!-- Reporting steps -->
+    <section class="report-steps">
+      <h2>What to do if you are a victim — quick steps</h2>
+      <ol>
+        <li><strong>Stop further interaction:</strong> Do not reply to further messages or click links.</li>
+        <li><strong>Secure accounts:</strong> Change passwords, log out of all devices, enable 2FA.</li>
+        <li><strong>Document evidence:</strong> Save screenshots, emails, transaction IDs, and call logs.</li>
+        <li><strong>Contact bank/payment provider:</strong> Inform them to block/freeze transactions immediately.</li>
+        <li><strong>Report to authorities:</strong> File a complaint on the National Cyber Crime Portal (link below) or local cyber cell.</li>
+        <li><strong>Seek help:</strong> Use helplines, CERT-IN resources, or your institutional IT/security team.</li>
+      </ol>
+    </section>
+
+    <!-- Resources -->
+    <section style="margin-top:16px;">
+      <h2>Official resources & quick links</h2>
+      <div class="resources">
+        <a class="resource" href="https://cybercrime.gov.in" target="_blank">National Cyber Crime Portal</a>
+        <a class="resource" href="https://www.cert-in.org.in" target="_blank">CERT-IN</a>
+        <a class="resource" href="https://www.mha.gov.in" target="_blank">Ministry of Home Affairs</a>
+        <a class="resource" href="https://nciipc.gov.in" target="_blank">NCIIPC</a>
+      </div>
+    </section>
+
+    <!-- Short FAQ -->
+    <section style="margin-top:18px;">
+      <h2>Short FAQ</h2>
+      <div class="card" style="background:#fff;">
+        <p><strong>Q:</strong> How quickly should I report fraud?<br>
+        <strong>A:</strong> Immediately — faster reporting helps freeze transactions and trace attackers.</p>
+
+        <p><strong>Q:</strong> Will I get my money back?<br>
+        <strong>A:</strong> Sometimes banks can reverse fraudulent transfers; quick reporting increases the chance.</p>
+
+        <p><strong>Q:</strong> Is it safe to use public Wi-Fi?<br>
+        <strong>A:</strong> Avoid public Wi-Fi for banking; use a mobile hotspot or VPN if necessary.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center; padding:18px; margin-top:18px; background:#f3f7fb;">
+    <p>© 2025 CyberSafe • Stay Secure • Stay Informed</p>
+  </footer>
+
+</body>
+</html>
